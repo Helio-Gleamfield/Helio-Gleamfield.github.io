@@ -5,7 +5,7 @@
   const configuration = window.RESEARCH_SITE || {};
   document.querySelectorAll('[data-repository]').forEach(link => {
     const repository = configuration.projects?.[link.dataset.repository];
-    if (!repository || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/?$/.test(repository.url)) return;
+    if (!repository || !/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+(?:\/tree\/[\w./-]+)?\/?$/.test(repository.url)) return;
     const isPublic = repository.availability === 'public';
     const state = link.querySelector('.link-state');
     const label = link.querySelector('[data-repository-label]');
@@ -65,3 +65,4 @@
     sections.forEach(section => observer.observe(section));
   }
 })();
+

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="曾希程独立完成的 RoboMaster 工程项目：轻量视觉验证、时序预测，以及保留评估口径的仿真结果展示。">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="RoboMaster：可靠感知 · 曾希程">
+  <meta property="og:description" content="将轻量视觉验证、时序建模与系统评估连接起来。">
+  <meta property="og:type" content="website">
+  <title>RoboMaster：可靠感知 · 曾希程</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/demos.css">
+  <link rel="stylesheet" href="../assets/robomaster.css">
+  <link rel="preload" href="../assets/fonts/research-song-bold.woff" as="font" type="font/woff" crossorigin="anonymous">
+  <link rel="preload" href="../assets/fonts/research-hei.woff" as="font" type="font/woff" crossorigin="anonymous">
+  <link rel="alternate" hreflang="en" href="../robomaster.html">
+  <link rel="alternate" hreflang="zh-CN" href="robomaster.html">
+  <link rel="alternate" hreflang="x-default" href="../robomaster.html">
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/robomaster.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="曾希程的研究主页">曾希程</a>
+    <div class="masthead-tools">
+      <nav class="main-nav" aria-label="主导航">
+        <a href="index.html#research">研究</a>
+        <a class="nav-interests" href="index.html#interests">研究兴趣</a>
+        <a class="nav-about" href="index.html#about">个人背景</a>
+        <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">联系我</a>
+      </nav>
+      <nav class="language-switch" aria-label="选择语言">
+        <a href="../robomaster.html" hreflang="en" data-language="en" title="切换至英文版"><span lang="en">EN</span></a>
+        <a href="robomaster.html" hreflang="zh-CN" data-language="zh-CN" title="中文版" aria-current="page"><span lang="zh-CN">中</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="breadcrumb"><a href="index.html#research">研究与工程实践</a><span aria-hidden="true">/</span><span>RoboMaster</span></div>
+    <header class="project-hero rm-hero">
+      <p class="eyebrow">独立机器人工程项目 · RoboMaster 仿真</p>
+      <h1>在视觉退化中，<span>保持可靠感知。</span></h1>
+      <p class="subtitle">将轻量视觉验证、时序建模与系统评估连接起来。</p>
+      <div class="metadata"><span>独立完成优化与集成</span><span>基于官方训练基线</span><span>2026</span></div>
+      <div class="actions">
+        <a class="button primary" href="#demo">探索归档评估结果</a>
+        <a class="button github" data-repository="robomaster" href="https://github.com/Helio-Gleamfield/hnurmvision_edu/tree/main/projects/robomaster-perception-reliability" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg><span data-repository-label>在 GitHub 查看</span></a>
+      </div>
+      <p class="availability" data-repository-status="robomaster">独立优化源码、ROI 模型与评估工具已在 GitHub 提供。</p>
+    </header>
+    <nav class="section-nav" aria-label="本页目录"><a href="#question">研究问题</a><a href="#approach">研究方法</a><a href="#evaluation">评估范围</a><a href="#demo">交互展示</a><a href="#resources">研究材料</a></nav>
+
+    <section class="article-section" id="question">
+      <div><h2 class="section-label">当观测变得不可靠</h2></div>
+      <div class="article-body">
+        <p class="question">机器人系统应如何结合不完美的视觉证据与时间结构？</p>
+        <p>这个项目起源于经典视觉流程中的实际问题：眩光与较弱的观测会干扰候选区域筛选、角点定位，以及后续的状态估计。我使用 RoboMaster 训练仿真器，沿着从图像区域到运动预测的完整流程分析这些失效现象。</p>
+        <p>我基于官方训练基线，独立完成了相关优化与系统集成。这项工作将我对时序建模的兴趣，连接到一个具体的工程问题：当观测条件改变，如何让感知系统保持有效运行。</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="approach">
+      <div><h2 class="section-label">从视觉证据到时序估计</h2></div>
+      <div class="article-body">
+        <p>系统将经典图像处理与轻量神经验证器结合，再把观测信息传递给状态估计与运动预测模块。</p>
+        <ol class="rm-pipeline" aria-label="简化的感知与预测流程">
+          <li><span class="rm-step">01</span><strong>生成候选</strong><span>经典视觉候选区域</span></li>
+          <li><span class="rm-step">02</span><strong>验证观测</strong><span>候选可信度与四角点</span></li>
+          <li><span class="rm-step">03</span><strong>估计状态</strong><span>位姿与车辆状态</span></li>
+          <li><span class="rm-step">04</span><strong>预测运动</strong><span>平移与旋转</span></li>
+        </ol>
+        <div class="method-grid rm-methods">
+          <div><h3>验证视觉证据</h3><p>神经验证器处理 96 × 96 图像区域，联合预测候选可信度与四个角点的位置。训练工具利用仿真几何信息生成标签，并通过眩光和亮度增强引入退化观测。ONNX 模型通过 OpenCV DNN 在 CPU 上运行。</p></div>
+          <div><h3>建模时间结构</h3><p>位姿估计进入车辆级扩展卡尔曼滤波器，再由预测模块处理平移与旋转。我将结构化时序预测接入跟踪流程，使时间信息与视觉测量共同支撑后续估计。</p></div>
+          <div><h3>评估完整系统</h3><p>我整理了按场景运行的评估脚本、鲁棒性检查与模块测试。归档报告明确区分启动条件、计分窗口与仿真器版本，使每一组数值都能与其评估条件对应。</p></div>
+        </div>
+        <p class="note-inline"><strong>个人贡献。</strong>基于官方训练基线独立完成优化与集成，包括神经验证、时序预测、训练工具和评估流程。原始基线与仿真器为上游工作。</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="evaluation">
+      <div><h2 class="section-label">把结果与条件一起阅读</h2></div>
+      <div class="article-body">
+        <p>归档材料记录了近距静止、远距静止、平移、旋转，以及视觉退化条件下的表现。这些是<strong>完整系统的仿真结果</strong>，不能用于单独归因某个模块的贡献。</p>
+        <dl class="rm-evidence-grid">
+          <div><dt>仿真器版本</dt><dd>本地 QF 修复版；原始版本的结果另行列出。</dd></div>
+          <div><dt>评估指标</dt><dd>仿真器记录的每秒伤害指标（DPS）。</dd></div>
+          <div><dt>验证范围</dt><dd>归档仿真报告；尚未据此验证实体机器人或真实相机上的表现。</dd></div>
+        </dl>
+        <p class="caption">DPS 不表示检测准确率，也不等同于官方归一化竞赛总分。下方各组报告的启动条件与计分窗口有所不同。</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="demo">
+      <div><p class="section-kicker">交互式研究演示</p><h2 class="section-label">查看不同评估口径</h2></div>
+      <div class="article-body">
+        <p>切换归档报告的评估口径，观察为什么实验结果需要与评估条件一同呈现。下方数值均来自项目验证报告。</p>
+        <div class="research-demo rm-demo" data-rm-demo>
+          <div class="rd-head"><p class="rd-kicker">归档证据 · 本地 QF 修复版仿真器</p><h3>同一系统，不同报告条件。</h3><p class="rd-intro">选择一种评估口径，四种场景使用相同的 DPS 刻度。</p></div>
+          <div class="rm-protocol-controls" data-rm-controls hidden>
+            <p class="rm-control-label" id="rm-protocol-label">评估口径</p>
+            <div class="rm-protocol-group" role="group" aria-labelledby="rm-protocol-label">
+              <button type="button" data-rm-protocol="cold15" aria-pressed="true"><span>15 秒 × 2 轮</span><strong>冷启动</strong></button>
+              <button type="button" data-rm-protocol="warm15" aria-pressed="false"><span>15 秒 × 2 轮</span><strong>热启动代理</strong></button>
+              <button type="button" data-rm-protocol="median30" aria-pressed="false"><span>30 秒</span><strong>归档中位值</strong></button>
+            </div>
+          </div>
+          <div class="rm-protocol-note"><strong data-rm-protocol-title>15 秒 × 2 轮 · 冷启动</strong><p data-rm-protocol-note>每次运行前重新启动程序。这组数值在归档中采用 15 秒 × 2 轮的报告口径。</p></div>
+          <div class="rm-chart" role="group" aria-labelledby="rm-chart-title">
+            <div class="rm-chart-heading"><h4 id="rm-chart-title">报告表现</h4><span>DPS</span></div>
+            <ol class="rm-result-list">
+              <li><div class="rm-result-label"><span>近距静止</span><strong data-rm-value="0">94.0</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="0" style="width:94%"></span></div></li>
+              <li><div class="rm-result-label"><span>远距静止</span><strong data-rm-value="1">92.0</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="1" style="width:92%"></span></div></li>
+              <li><div class="rm-result-label"><span>平移</span><strong data-rm-value="2">92.7</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="2" style="width:92.7%"></span></div></li>
+              <li><div class="rm-result-label"><span>旋转</span><strong data-rm-value="3">88.7</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="3" style="width:88.7%"></span></div></li>
+            </ol>
+            <div class="rm-chart-axis" aria-hidden="true"><span>0</span><span>50</span><span>100 DPS</span></div>
+          </div>
+          <p class="rd-visually-hidden" data-rm-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="rd-caveat">这里展示的是归档数值，未运行模型或生成新的仿真实验。不同评估口径之间的差异，不构成模型模块的受控消融实验。</p>
+          <details class="rd-method"><summary>如何理解这些评估口径</summary><p>评估脚本先保留 2 秒不计分的预热时间，再使用 15 秒计分窗口；每个场景运行两轮并保留较优结果。归档报告分别标注冷启动、热启动代理和 30 秒中位值。本次源码包未包含原始运行日志，因此此处呈现的是归档报告数值，而非独立复现结果。</p><p>来源：<a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/docs/VALIDATION.md" target="_blank" rel="noopener noreferrer">归档验证报告</a>与<a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/scripts/official_assessment.sh" target="_blank" rel="noopener noreferrer">评估脚本</a>。</p></details>
+          <noscript><p class="noscript">JavaScript 已禁用，默认冷启动报告仍可阅读。其余数值按上述场景顺序为：热启动代理 97.3 / 95.3 / 97.3 / 94.7；30 秒中位值 97.0 / 94.75 / 97.25 / 93.25 DPS。</p></noscript>
+        </div>
+        <details class="source-details rm-supplement"><summary>查看归档中的鲁棒性场景</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="归档鲁棒性报告"><table class="result-table"><caption>本地 QF 修复版仿真器 · 报告 DPS</caption><thead><tr><th scope="col">场景条件</th><th scope="col">DPS</th></tr></thead><tbody><tr><th scope="row">复杂运动，6 米</th><td>82–87</td></tr><tr><th scope="row">复杂运动 + 眩光 0.45</th><td>81–85</td></tr><tr><th scope="row">复杂运动 + 眩光 0.90</th><td>83.5–85.0</td></tr><tr><th scope="row">低照度 + 眩光 0.5</th><td>85</td></tr></tbody></table></div>
+          <p>数值范围与眩光参数均按原报告转录。范围不代表置信区间，归档也未提供这些离散条件之间的连续响应曲线。</p>
+        </details>
+        <details class="source-details rm-supplement"><summary>单独参考：原始仿真器结果</summary><p>在未应用本地 QF 修复时，归档记录的旋转场景两轮结果约为 <strong>63.3 与 67.3 DPS</strong>，较优值为 67.3。这些结果采用不同的仿真器版本，因此与上方修复版数据分开呈现；它们不能用于证明模型本身带来了普遍性能增益。</p></details>
+      </div>
+    </section>
+
+    <section class="article-section" id="resources">
+      <div><h2 class="section-label">代码与支持材料</h2></div>
+      <div class="article-body">
+        <div class="resource-panel"><div><h3>查看系统实现</h3><p data-repository-status="robomaster">独立优化源码、ROI 模型与评估工具已在 GitHub 提供。</p><p>整理后的源码包含优化代码、ROI 模型、配置文件、训练与评估工具，以及模块测试。</p></div><a class="button github" data-repository="robomaster" href="https://github.com/Helio-Gleamfield/hnurmvision_edu/tree/main/projects/robomaster-perception-reliability" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg><span data-repository-label>在 GitHub 查看</span></a></div>
+        <div class="project-links"><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/repo/lessons/nn_armor_verifier.cpp" target="_blank" rel="noopener noreferrer">神经验证器</a><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/repo/lessons/translation_predictor.cpp" target="_blank" rel="noopener noreferrer">时序预测器</a><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/data/archived_results.csv" target="_blank" rel="noopener noreferrer">归档结果数据</a></div>
+        <details class="source-details"><summary>材料来源与复现范围</summary><p>本页依据提供的项目归档、架构说明、验证记录与实现代码整理。大型数据集、原始实验日志和仿真器资源文件未包含在归档中；完整运行仿真实验仍需取得上游资源，并配置兼容的 ROS 2 环境。</p><p><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">来源说明</a>明确区分上游框架、我的独立优化，以及本次发布整理。</p></details>
+        <div class="rm-next-question"><p class="eyebrow">继续追问</p><p>当视觉条件改变，感知不确定性如何改善时序预测，并支撑更可靠的决策？</p></div>
+      </div>
+    </section>
+    <nav class="next-projects" aria-label="查看其他研究"><a href="coco.html"><small>继续了解</small><span>上下文条件化异常检测</span></a><a href="llm-audit.html"><small>继续了解</small><span>大语言模型检测器选择审计</span></a></nav>
+  </main>
+  <footer class="footer"><span>曾希程 <span aria-hidden="true">/</span> 湖南大学</span><span><a href="mailto:zengxicheng0902@gmail.com">邮件</a> · <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a> · 学术研究主页，2026</span></footer>
+</div>
+</body>
+</html>

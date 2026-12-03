@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent RoboMaster engineering by Xicheng Zeng: lightweight visual verification, temporal prediction, and clearly scoped simulator evaluation.">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="RoboMaster: Reliable Perception — Xicheng Zeng">
+  <meta property="og:description" content="Connecting lightweight visual verification, temporal modeling, and system-level evaluation.">
+  <meta property="og:type" content="website">
+  <title>RoboMaster: Reliable Perception — Xicheng Zeng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demos.css">
+  <link rel="stylesheet" href="assets/robomaster.css">
+  <link rel="preload" href="assets/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="alternate" hreflang="en" href="robomaster.html">
+  <link rel="alternate" hreflang="zh-CN" href="zh/robomaster.html">
+  <link rel="alternate" hreflang="x-default" href="robomaster.html">
+  <script src="assets/site-config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/robomaster.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Xicheng Zeng — research homepage">Xicheng Zeng</a>
+    <div class="masthead-tools">
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#research">Research</a>
+        <a class="nav-interests" href="index.html#interests">Interests</a>
+        <a class="nav-about" href="index.html#about">About</a>
+        <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">Get in touch</a>
+      </nav>
+      <nav class="language-switch" aria-label="Choose language">
+        <a href="robomaster.html" hreflang="en" data-language="en" title="English edition" aria-current="page"><span lang="en">EN</span></a>
+        <a href="zh/robomaster.html" hreflang="zh-CN" data-language="zh-CN" title="Switch to Chinese"><span lang="zh-CN">中</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="breadcrumb"><a href="index.html#research">Research &amp; engineering</a><span aria-hidden="true">/</span><span>RoboMaster</span></div>
+    <header class="project-hero rm-hero">
+      <p class="eyebrow">Independent robotics engineering · RoboMaster simulation</p>
+      <h1>Reliable perception under <span>visual degradation.</span></h1>
+      <p class="subtitle">Connecting lightweight visual verification, temporal modeling, and system-level evaluation.</p>
+      <div class="metadata"><span>Independent optimization &amp; integration</span><span>Built on the official training baseline</span><span>2026</span></div>
+      <div class="actions">
+        <a class="button primary" href="#demo">Explore the archived results</a>
+        <a class="button github" data-repository="robomaster" href="https://github.com/Helio-Gleamfield/hnurmvision_edu/tree/main/projects/robomaster-perception-reliability" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg><span data-repository-label>View on GitHub</span></a>
+      </div>
+      <p class="availability" data-repository-status="robomaster">Optimization source, ROI models, and evaluation tools are available on GitHub.</p>
+    </header>
+    <nav class="section-nav" aria-label="On this page"><a href="#question">Research question</a><a href="#approach">Approach</a><a href="#evaluation">Evaluation</a><a href="#demo">Interactive results</a><a href="#resources">Resources</a></nav>
+
+    <section class="article-section" id="question">
+      <div><h2 class="section-label">When observations become unreliable</h2></div>
+      <div class="article-body">
+        <p class="question">How should a robotic system combine imperfect visual evidence with temporal structure?</p>
+        <p>This project began with a practical limitation of a classical visual pipeline: glare and weak observations can disrupt candidate selection, corner localization, and the state estimates that follow. I used the RoboMaster training simulator to study these failures across the complete pipeline, from image regions to motion prediction.</p>
+        <p>I independently developed and integrated the optimizations on top of the official training baseline. The work connects my interest in time-series modeling with the engineering task of making a perception pipeline useful under changing conditions.</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="approach">
+      <div><h2 class="section-label">From visual evidence to temporal estimates</h2></div>
+      <div class="article-body">
+        <p>The system combines classical image processing with a compact learned verifier, then carries observations into state estimation and motion prediction.</p>
+        <ol class="rm-pipeline" aria-label="Simplified perception and prediction pipeline">
+          <li><span class="rm-step">01</span><strong>Propose</strong><span>Classical candidate regions</span></li>
+          <li><span class="rm-step">02</span><strong>Verify</strong><span>Objectness &amp; four corners</span></li>
+          <li><span class="rm-step">03</span><strong>Estimate</strong><span>Pose &amp; vehicle state</span></li>
+          <li><span class="rm-step">04</span><strong>Predict</strong><span>Translation &amp; rotation</span></li>
+        </ol>
+        <div class="method-grid rm-methods">
+          <div><h3>Verify visual evidence</h3><p>A neural verifier processes 96 × 96 image regions and predicts objectness and four corner locations. Training tools use simulator geometry for labels and glare and brightness augmentation for degraded observations. The ONNX model runs through OpenCV DNN on the CPU.</p></div>
+          <div><h3>Model temporal structure</h3><p>Pose estimates feed a vehicle-level extended Kalman filter and a prediction stage supporting translation and rotation. I integrated structural time-series prediction with the tracking pipeline, using temporal information to complement visual measurements.</p></div>
+          <div><h3>Evaluate the complete system</h3><p>I organized scenario-based assessment scripts, robustness checks, and component tests. The archived reports distinguish startup conditions, scoring windows, and simulator variants, keeping the evaluation conditions visible alongside each result.</p></div>
+        </div>
+        <p class="note-inline"><strong>My contribution.</strong> Independent optimization and integration of the official training baseline, including neural verification, temporal prediction, training tools, and evaluation workflows. The original baseline and simulator remain upstream work.</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="evaluation">
+      <div><h2 class="section-label">Read results with their conditions</h2></div>
+      <div class="article-body">
+        <p>The archive reports near and far stationary scenarios, translation, rotation, and visually degraded conditions. These are <strong>whole-system simulator results</strong>; they do not isolate the contribution of any one module.</p>
+        <dl class="rm-evidence-grid">
+          <div><dt>Simulator</dt><dd>Local QF-patched variant. Original-simulator results are listed separately.</dd></div>
+          <div><dt>Metric</dt><dd>Damage per second (DPS), as recorded by the simulator.</dd></div>
+          <div><dt>Scope</dt><dd>Archived reports; no physical-robot or real-camera validation is established.</dd></div>
+        </dl>
+        <p class="caption">DPS is not detection accuracy or an official normalized competition score. Startup conditions and scoring windows differ between the report groups below.</p>
+      </div>
+    </section>
+
+    <section class="article-section" id="demo">
+      <div><p class="section-kicker">Interactive research demo</p><h2 class="section-label">Inspect the evaluation protocol</h2></div>
+      <div class="article-body">
+        <p>Switch between archived reporting protocols to see why a result should travel with its evaluation conditions. The values below come from the project’s validation report.</p>
+        <div class="research-demo rm-demo" data-rm-demo>
+          <div class="rd-head"><p class="rd-kicker">Archived evidence · Local QF-patched simulator</p><h3>One system, several reporting conditions.</h3><p class="rd-intro">Choose a protocol. All four scenarios share the same DPS scale.</p></div>
+          <div class="rm-protocol-controls" data-rm-controls hidden>
+            <p class="rm-control-label" id="rm-protocol-label">Reporting protocol</p>
+            <div class="rm-protocol-group" role="group" aria-labelledby="rm-protocol-label">
+              <button type="button" data-rm-protocol="cold15" aria-pressed="true"><span>15 s × 2</span><strong>Cold start</strong></button>
+              <button type="button" data-rm-protocol="warm15" aria-pressed="false"><span>15 s × 2</span><strong>Warm-start proxy</strong></button>
+              <button type="button" data-rm-protocol="median30" aria-pressed="false"><span>30 s</span><strong>Reported medians</strong></button>
+            </div>
+          </div>
+          <div class="rm-protocol-note"><strong data-rm-protocol-title>15 s × 2 · Cold start</strong><p data-rm-protocol-note>The program is restarted for each run. These values are archived under the 15 s × 2 reporting protocol.</p></div>
+          <div class="rm-chart" role="group" aria-labelledby="rm-chart-title">
+            <div class="rm-chart-heading"><h4 id="rm-chart-title">Reported performance</h4><span>DPS</span></div>
+            <ol class="rm-result-list">
+              <li><div class="rm-result-label"><span>Near stationary</span><strong data-rm-value="0">94.0</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="0" style="width:94%"></span></div></li>
+              <li><div class="rm-result-label"><span>Far stationary</span><strong data-rm-value="1">92.0</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="1" style="width:92%"></span></div></li>
+              <li><div class="rm-result-label"><span>Translation</span><strong data-rm-value="2">92.7</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="2" style="width:92.7%"></span></div></li>
+              <li><div class="rm-result-label"><span>Rotation</span><strong data-rm-value="3">88.7</strong></div><div class="rm-bar-track" aria-hidden="true"><span data-rm-bar="3" style="width:88.7%"></span></div></li>
+            </ol>
+            <div class="rm-chart-axis" aria-hidden="true"><span>0</span><span>50</span><span>100 DPS</span></div>
+          </div>
+          <p class="rd-visually-hidden" data-rm-announcement role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="rd-caveat">This interaction displays archived numbers; it does not run the model or simulate new experiments. A different protocol is not a controlled ablation of the model.</p>
+          <details class="rd-method"><summary>How to read these protocols</summary><p>The assessment script uses an unscored 2 s warm-up followed by a 15 s scoring window, with two rounds and the best result retained. The archive separately labels cold-start, warm-start proxy, and 30 s median results. Raw run logs are not included in this package, so these values are presented as reported rather than independently reproduced.</p><p>Sources: <a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/docs/VALIDATION.md" target="_blank" rel="noopener noreferrer">archived validation report</a> and <a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/scripts/official_assessment.sh" target="_blank" rel="noopener noreferrer">assessment script</a>.</p></details>
+          <noscript><p class="noscript">JavaScript is disabled. The default cold-start report remains visible. Other archived values, in scenario order: warm-start proxy 97.3 / 95.3 / 97.3 / 94.7; 30 s medians 97.0 / 94.75 / 97.25 / 93.25 DPS.</p></noscript>
+        </div>
+        <details class="source-details rm-supplement"><summary>Inspect the archived robustness conditions</summary>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Archived robustness report"><table class="result-table"><caption>Local QF-patched simulator · reported DPS</caption><thead><tr><th scope="col">Condition</th><th scope="col">DPS</th></tr></thead><tbody><tr><th scope="row">Compound motion, 6 m</th><td>82–87</td></tr><tr><th scope="row">Compound motion + glare 0.45</th><td>81–85</td></tr><tr><th scope="row">Compound motion + glare 0.90</th><td>83.5–85.0</td></tr><tr><th scope="row">Low light + glare 0.5</th><td>85</td></tr></tbody></table></div>
+          <p>The ranges and glare settings are transcribed as reported. They are not confidence intervals, and the archive does not provide a continuous response curve between these conditions.</p>
+        </details>
+        <details class="source-details rm-supplement"><summary>Separate reference: original simulator</summary><p>Without the local QF fix, the archive reports rotation runs of approximately <strong>63.3 and 67.3 DPS</strong> (best: 67.3). These runs use a different simulator variant and are kept separate from the patched-simulator results above. They do not establish a general performance gain attributable to the model.</p></details>
+      </div>
+    </section>
+
+    <section class="article-section" id="resources">
+      <div><h2 class="section-label">Code &amp; supporting materials</h2></div>
+      <div class="article-body">
+        <div class="resource-panel"><div><h3>Inspect the implementation</h3><p data-repository-status="robomaster">Optimization source, ROI models, and evaluation tools are available on GitHub.</p><p>The project directory includes optimization code, ROI models, configuration files, training and assessment tools, and component tests.</p></div><a class="button github" data-repository="robomaster" href="https://github.com/Helio-Gleamfield/hnurmvision_edu/tree/main/projects/robomaster-perception-reliability" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg><span data-repository-label>View on GitHub</span></a></div>
+        <div class="project-links"><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/repo/lessons/nn_armor_verifier.cpp" target="_blank" rel="noopener noreferrer">Neural verifier</a><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/work/repo/lessons/translation_predictor.cpp" target="_blank" rel="noopener noreferrer">Temporal predictor</a><a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/data/archived_results.csv" target="_blank" rel="noopener noreferrer">Archived results</a></div>
+        <details class="source-details"><summary>Source provenance and reproduction scope</summary><p>This page is based on the supplied project archive, its architecture and validation notes, and the implementation. Large datasets, raw experiment logs, and simulator assets are excluded from the archive. Full simulator reproduction requires those upstream resources and a compatible ROS 2 environment.</p><p>The <a href="https://github.com/Helio-Gleamfield/hnurmvision_edu/blob/main/projects/robomaster-perception-reliability/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">provenance notes</a> distinguish the inherited framework, my optimizations, and release preparation.</p></details>
+        <div class="rm-next-question"><p class="eyebrow">A question to carry forward</p><p>How can perceptual uncertainty improve temporal prediction and support reliable decisions as visual conditions change?</p></div>
+      </div>
+    </section>
+    <nav class="next-projects" aria-label="Explore other research"><a href="coco.html"><small>Explore another project</small><span>Context-conditioned anomaly detection</span></a><a href="llm-audit.html"><small>Explore another project</small><span>Auditing LLM-based detector selection</span></a></nav>
+  </main>
+  <footer class="footer"><span>Xicheng Zeng <span aria-hidden="true">/</span> Hunan University</span><span><a href="mailto:zengxicheng0902@gmail.com">Email</a> · <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a> · Research portfolio, 2026</span></footer>
+</div>
+</body>
+</html>

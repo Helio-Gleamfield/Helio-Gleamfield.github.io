@@ -9,6 +9,11 @@ window.RESEARCH_SITE = {
       availability: "public",
       summary: { en: "The frozen-model verification code is available on GitHub.", zh: "冻结模型的验证代码已在 GitHub 提供。" }
     },
+    robomaster: {
+      url: "https://github.com/Helio-Gleamfield/hnurmvision_edu/tree/main/projects/robomaster-perception-reliability",
+      availability: "public",
+      summary: { en: "Optimization source, ROI models, and evaluation tools are available on GitHub.", zh: "独立优化源码、ROI 模型与评估工具已在 GitHub 提供。" }
+    },
     audit: {
       url: "https://github.com/Helio-Gleamfield/llm-detector-selection-audit",
       availability: "public",
@@ -16,3 +21,4 @@ window.RESEARCH_SITE = {
     }
   }
 };
+
