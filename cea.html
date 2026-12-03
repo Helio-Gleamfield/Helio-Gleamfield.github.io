@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LLM-assisted ESG measurement and narrative–behavior mismatch: an empirical research overview, original poster, and interactive demonstration.">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="CEA Greenwashing Research — Xicheng Zeng">
+  <meta property="og:description" content="LLM-assisted ESG measurement and narrative–behavior mismatch: an empirical research overview, original poster, and interactive demonstration.">
+  <meta property="og:type" content="website">
+  <title>CEA Greenwashing Research — Xicheng Zeng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demos.css">
+  <script src="assets/site-config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/research-demos.js" defer></script>
+<link rel="preload" href="assets/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="alternate" hreflang="en" href="cea.html"><link rel="alternate" hreflang="zh-CN" href="zh/cea.html"><link rel="alternate" hreflang="x-default" href="cea.html"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Xicheng Zeng — research homepage">Xicheng Zeng</a>
+    <div class="masthead-tools"><nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html#research">Research</a>
+      <a class="nav-interests" href="index.html#interests">Interests</a>
+      <a class="nav-about" href="index.html#about">About</a>
+      <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">Get in touch</a>
+    </nav>
+  <nav class="language-switch" aria-label="Choose language"><a href="cea.html" hreflang="en" data-language="en" title="English edition" aria-current="page"><span lang="en">EN</span></a><a href="zh/cea.html" hreflang="zh-CN" data-language="zh-CN" title="Switch to Chinese"><span lang="zh-CN">中</span></a></nav></div></header>
+  <main id="main"><div class="breadcrumb"><a href="index.html#research">Selected research</a><span aria-hidden="true">/</span><span>CEA 2026</span></div>
+<header class="project-hero">
+  <p class="eyebrow">CEA 2026 · Research project</p>
+  <h1>Can Large Language Models Detect Corporate Greenwashing?</h1>
+  <p class="subtitle">Comparing ESG narratives with environmental evidence.</p>
+  <div class="metadata"><span>Independent research</span><span>CEA 2026 conference acceptance</span></div>
+  <div class="actions"><a class="button primary" href="#demo">Explore the research demo</a><a class="button" href="files/cea-research-poster.pdf" target="_blank" rel="noopener">Poster (Chinese PDF)</a></div>
+  <p class="availability">Research poster available · original analysis code currently unavailable.</p>
+</header>
+<nav class="section-nav" aria-label="On this page">
+  <a href="#question">Research question</a><a href="#approach">Approach</a><a href="#findings">Findings</a><a href="#demo">Research demo</a><a href="#resources">Resources</a>
+</nav><section class="article-section" id="question"><div><h2 class="section-label">From language to evidence</h2></div><div class="article-body"><p class="question">When a company sounds green, what does the evidence support?</p><p>Environmental disclosures mix strategic commitments, concrete actions, quantified results, and promotional language. A keyword count can treat these statements similarly even when they carry different evidential weight.</p><p>This study uses LLM-assisted classification to distinguish six types of ESG statements and compares the resulting narrative measure with quantitative indicators of environmental behavior. The analysis covers <strong>14,582 panel observations</strong> of Chinese listed firms from <strong>2015 to 2025</strong>.</p><p>The project connects my quantitative background with a broader interest in evaluating language against information beyond the text itself.</p></div></section>
+<section class="article-section" id="approach"><div><h2 class="section-label">Two indices, one discrepancy</h2></div><div class="article-body"><p>The narrative index summarizes environmental language; the behavior index combines six quantitative proxies, including green innovation, environmental investment, disclosure completeness, and penalties. Standardization puts both indices on a common scale for the discrepancy calculation.</p><div class="display-equation" aria-label="GW equals standardized GN minus standardized AG">GW = z(GN) − z(AG)<span class="equation-label">Standardized narrative − standardized environmental behavior</span></div><p class="note-inline">The discrepancy is a research proxy. Some behavioral indicators are themselves reported by firms; the index is not an independently verified label of greenwashing.</p><h3 style="font-size:22px;margin-top:29px">Six types of environmental statements</h3><ul class="semantic-list"><li>Strategic commitments</li><li>Concrete actions</li><li>Quantified performance</li><li>Negative disclosures</li><li>Vague promotional language</li><li>Unverifiable promises</li></ul></div></section>
+<section class="article-section" id="findings"><div><h2 class="section-label">Reported empirical comparison</h2></div><div class="article-body"><p>In the empirical comparison reported in the research poster, the LLM-based measure yielded a higher adjusted R² than the keyword-based measure in the specified regression.</p><figure class="reported-bars" aria-label="Adjusted R-squared: keyword-based measure 0.118; LLM-based measure 0.172"><div class="reported-bar"><span>Keyword-based</span><div class="bar-track"><div class="bar" style="width:59%"></div></div><span class="bar-value">0.118</span></div><div class="reported-bar"><span>LLM-based</span><div class="bar-track"><div class="bar bar-strong" style="width:86%"></div></div><span class="bar-value">0.172</span></div><figcaption class="caption">Adjusted R² · shared bar scale from 0 to 0.20</figcaption></figure><p class="caption">Adjusted R² describes regression fit, not classification accuracy or a causal effect. The comparison motivates richer semantic measurement while leaving the validity of the proxy as a separate empirical question.</p></div></section>
+<section class="article-section" id="demo"><div><p class="section-kicker">Interactive research demo</p><h2 class="section-label">Explore the narrative–evidence gap</h2></div><div class="article-body"><p>Move the two indices independently, or start from a fictional company scenario. <strong>How does the mismatch change when the language becomes more ambitious, or the evidence becomes stronger?</strong></p><div data-research-demo="cea"></div><noscript><p class="noscript">Enable JavaScript to explore this interactive illustration. The research overview, reported results, and material links remain available above and below.</p></noscript></div></section>
+<section class="article-section" id="resources"><div><h2 class="section-label">Research materials</h2></div><div class="article-body"><div class="resource-panel"><div><h3>Original research poster</h3><p>The Chinese-language poster presents the research question, measurement framework, and empirical comparison. The original analysis code is currently unavailable.</p></div><a class="button primary" href="files/cea-research-poster.pdf" target="_blank" rel="noopener">Open poster (Chinese PDF)</a></div><details class="source-details"><summary>Research source and numerical note</summary><p>Source: Xicheng Zeng, <em>Can Large Language Models Detect Corporate Greenwashing? ESG Narratives and Environmental Behavior of Chinese Listed Firms</em> (Chinese-language research poster). This page reports the poster's raw adjusted R² values, 0.172 and 0.118. The poster's separate “54%” improvement annotation is inconsistent with those values and is not used here. The interactive example uses fictional standardized indices; it makes no inference about an actual company.</p></details></div></section>
+<nav class="next-projects" aria-label="Explore other research"><a href="coco.html"><small>Explore another project</small><span>Context-conditioned anomaly detection</span></a><a href="llm-audit.html"><small>Explore another project</small><span>Auditing LLM-based detector selection</span></a></nav></main>
+  <footer class="footer">
+    <span>Xicheng Zeng <span aria-hidden="true">/</span> Hunan University</span>
+    <span><a href="mailto:zengxicheng0902@gmail.com">Email</a>  ·  <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a>  ·  Research portfolio, 2026</span>
+  </footer>
+</div>
+</body>
+</html>

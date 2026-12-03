@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An audit of LLM-based anomaly-detector selection: preference, instance assignment, fallback handling, and an interactive outcome-matrix demo.">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="LLM Detector-Selection Audit — Xicheng Zeng">
+  <meta property="og:description" content="An audit of LLM-based anomaly-detector selection: preference, instance assignment, fallback handling, and an interactive outcome-matrix demo.">
+  <meta property="og:type" content="website">
+  <title>LLM Detector-Selection Audit — Xicheng Zeng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demos.css">
+  <script src="assets/site-config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/research-demos.js" defer></script>
+<link rel="preload" href="assets/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="alternate" hreflang="en" href="llm-audit.html"><link rel="alternate" hreflang="zh-CN" href="zh/llm-audit.html"><link rel="alternate" hreflang="x-default" href="llm-audit.html"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Xicheng Zeng — research homepage">Xicheng Zeng</a>
+    <div class="masthead-tools"><nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html#research">Research</a>
+      <a class="nav-interests" href="index.html#interests">Interests</a>
+      <a class="nav-about" href="index.html#about">About</a>
+      <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">Get in touch</a>
+    </nav>
+  <nav class="language-switch" aria-label="Choose language"><a href="llm-audit.html" hreflang="en" data-language="en" title="English edition" aria-current="page"><span lang="en">EN</span></a><a href="zh/llm-audit.html" hreflang="zh-CN" data-language="zh-CN" title="Switch to Chinese"><span lang="zh-CN">中</span></a></nav></div></header>
+  <main id="main"><div class="breadcrumb"><a href="index.html#research">Selected research</a><span aria-hidden="true">/</span><span>LLM evaluation</span></div>
+<header class="project-hero">
+  <p class="eyebrow">LLM evaluation · Research project</p>
+  <h1>From Detector Choices to Detection Utility</h1>
+  <p class="subtitle">Auditing LLM-based selection, one decision at a time.</p>
+  <div class="metadata"><span>Independent research</span><span>Research manuscript · 2026</span></div>
+  <div class="actions"><a class="button primary" href="#demo">Explore the research demo</a><a class="button github" data-repository="audit" href="https://github.com/Helio-Gleamfield/llm-detector-selection-audit" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>View on GitHub</span></a></div>
+  <p class="availability" data-repository-status="audit">The offline audit code and derived results are available on GitHub.</p>
+</header>
+<nav class="section-nav" aria-label="On this page">
+  <a href="#question">Research question</a><a href="#approach">Approach</a><a href="#findings">Findings</a><a href="#demo">Research demo</a><a href="#resources">Resources</a>
+</nav><section class="article-section" id="question"><div><h2 class="section-label">What does a good choice mean?</h2></div><div class="article-body"><p class="question">A better system-level score is a starting point. Which decisions made it better?</p><p>A language-model agent can recommend an anomaly detector, but an aggregate improvement can have several explanations. It may frequently choose a generally strong detector, assign different detectors to suitable time series, or rely on a default when it does not complete a request.</p><p>This project develops an audit that connects detection utility to the choices and execution outcomes that produced it. The aim is to examine <strong>where a model's recommendations add value</strong>, alongside whether the surrounding system performs well.</p></div></section>
+<section class="article-section" id="approach"><div><h2 class="section-label">Separate the mechanisms</h2></div><div class="article-body"><p>A fixed matrix of detector outcomes holds the underlying detector performance constant. Matched prompts with full and masked numerical information, together with explicit completion and fallback accounting, make the evaluation easier to interpret.</p><div class="method-grid"><div><h3>Detector preference</h3><p>Which detectors are chosen most often? A policy may benefit simply by frequently selecting a generally strong option.</p></div><div><h3>Instance assignment</h3><p>Are those choices matched to the right time series? Reassignments that preserve the selection counts help separate matching from frequency.</p></div><div><h3>Completion &amp; fallback</h3><p>Which recommendations were completed, and what happened to the other requests? Account for the choices of the surrounding execution policy.</p></div></div></div></section>
+<section class="article-section" id="findings"><div><h2 class="section-label">Account for the contrast</h2></div><div class="article-body"><p>In a retrospective eight-file neutral-arm analysis, the full-over-masked AP contrast decomposed as follows:</p><div class="decomposition" aria-label="Plus 0.0226 total AP contrast equals plus 0.0251 from fallback-handled slots minus 0.0025 from completed full-input choices"><div><strong>+0.0226</strong><span>Full-over-masked<br>AP contrast</span></div><div class="operator" aria-hidden="true">=</div><div><strong class="positive">+0.0251</strong><span>Fallback-handled<br>slots</span></div><div class="operator" aria-hidden="true">+</div><div><strong class="negative">−0.0025</strong><span>Completed full-input<br>choices</span></div></div><p class="caption">The positive aggregate contrast was concentrated in fallback-handled requests. This is a descriptive decomposition for that retrospective comparison, not a general claim about all LLM selectors or a causal attribution of their effects.</p><p class="note-inline">A useful evaluation should reveal how the result was obtained. Reporting completed choices, unresolved requests, and fallback handling makes the aggregate outcome more informative.</p></div></section>
+<section class="article-section" id="demo"><div><p class="section-kicker">Interactive research demo</p><h2 class="section-label">Preference versus assignment</h2></div><div class="article-body"><p>Try assigning detectors to six synthetic series. Then keep the same selection counts and change only the assignments. <strong>Can the outcome improve without choosing a different mix of detectors?</strong></p><div data-research-demo="audit"></div><noscript><p class="noscript">Enable JavaScript to explore this interactive illustration. The research overview, reported results, and material links remain available above and below.</p></noscript></div></section>
+<section class="article-section" id="resources"><div><h2 class="section-label">Code &amp; reproducibility</h2></div><div class="article-body"><div class="resource-panel"><div><h3>Code &amp; research materials</h3><p data-repository-status="audit">The offline audit code and derived results are available on GitHub.</p><p>Please contact me about access to the audit implementation and available supplementary materials.</p></div><a class="button github" data-repository="audit" data-repository-action="request" href="https://github.com/Helio-Gleamfield/llm-detector-selection-audit" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>View on GitHub</span></a></div><details class="source-details"><summary>Research source and demonstration scope</summary><p>The reported AP decomposition follows the November 19, 2026 research manuscript, <em>From Detector Choices to Detection Utility: Auditing LLM-Based Selection</em>, and its retrospective eight-file neutral-arm analysis. The interactive example uses a separate synthetic matrix and mean per-series AP. It illustrates assignment effects, not the manuscript's fallback decomposition.</p></details></div></section>
+<nav class="next-projects" aria-label="Explore other research"><a href="coco.html"><small>Explore another project</small><span>Context-conditioned anomaly detection</span></a><a href="cea.html"><small>Explore another project</small><span>Language, evidence &amp; greenwashing</span></a></nav></main>
+  <footer class="footer">
+    <span>Xicheng Zeng <span aria-hidden="true">/</span> Hunan University</span>
+    <span><a href="mailto:zengxicheng0902@gmail.com">Email</a>  ·  <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a>  ·  Research portfolio, 2026</span>
+  </footer>
+</div>
+</body>
+</html>

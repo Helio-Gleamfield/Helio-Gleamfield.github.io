@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="大语言模型异常检测器选择审计：选择偏好、实例分配、回退处理与交互式结果矩阵演示。">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="大语言模型检测器选择审计 · 曾希程">
+  <meta property="og:description" content="大语言模型异常检测器选择审计：选择偏好、实例分配、回退处理与交互式结果矩阵演示。">
+  <meta property="og:type" content="website">
+  <title>大语言模型检测器选择审计 · 曾希程</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/demos.css">
+  <script src="../assets/site-config.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/research-demos.js" defer></script>
+<link rel="preload" href="../assets/fonts/research-song-bold.woff" as="font" type="font/woff" crossorigin="anonymous"><link rel="preload" href="../assets/fonts/research-hei.woff" as="font" type="font/woff" crossorigin="anonymous"><link rel="alternate" hreflang="en" href="../llm-audit.html"><link rel="alternate" hreflang="zh-CN" href="llm-audit.html"><link rel="alternate" hreflang="x-default" href="../llm-audit.html"></head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="曾希程的研究主页">曾希程</a>
+    <div class="masthead-tools"><nav class="main-nav" aria-label="主导航">
+      <a href="index.html#research">研究</a>
+      <a class="nav-interests" href="index.html#interests">研究兴趣</a>
+      <a class="nav-about" href="index.html#about">个人背景</a>
+      <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">联系我</a>
+    </nav>
+  <nav class="language-switch" aria-label="选择语言"><a href="../llm-audit.html" hreflang="en" data-language="en" title="切换至英文版"><span lang="en">EN</span></a><a href="llm-audit.html" hreflang="zh-CN" data-language="zh-CN" title="中文版" aria-current="page"><span lang="zh-CN">中</span></a></nav></div></header>
+  <main id="main"><div class="breadcrumb"><a href="index.html#research">代表性研究</a><span aria-hidden="true">/</span><span>大语言模型评估</span></div>
+<header class="project-hero">
+  <p class="eyebrow">大语言模型评估 · 研究项目</p>
+  <h1>从检测器选择到检测效用</h1>
+  <p class="subtitle">逐项审视大语言模型选择的实际价值。</p>
+  <div class="metadata"><span>独立研究</span><span>研究稿件 · 2026</span></div>
+  <div class="actions"><a class="button primary" href="#demo">体验研究演示</a><a class="button github" data-repository="audit" href="https://github.com/Helio-Gleamfield/llm-detector-selection-audit" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>在 GitHub 查看</span></a></div>
+  <p class="availability" data-repository-status="audit">离线审计代码与派生结果已在 GitHub 提供。</p>
+</header>
+<nav class="section-nav" aria-label="本页目录">
+  <a href="#question">研究问题</a><a href="#approach">研究方法</a><a href="#findings">研究发现</a><a href="#demo">交互演示</a><a href="#resources">研究资料</a>
+</nav><section class="article-section" id="question"><div><h2 class="section-label">什么是有效的选择</h2></div><div class="article-body"><p class="question">系统分数提高之后，还要追问：哪些决策带来了改善？</p><p>语言模型智能体可以推荐异常检测器，但系统整体表现改善可能有多种原因：频繁选择总体表现较好的检测器，将不同检测器分配给合适的时间序列，或在请求未完成时依赖默认策略接管。</p><p>本项目构建审计方法，将检测效用与产生它的选择及执行结果相对应。在评估系统整体表现的同时，进一步检验<strong>模型的推荐究竟在哪里产生价值</strong>。</p></div></section>
+<section class="article-section" id="approach"><div><h2 class="section-label">区分不同机制</h2></div><div class="article-body"><p>固定检测器结果矩阵，使底层检测器表现保持不变；配对比较完整数值信息与数值遮蔽提示，并明确统计回答完成情况及回退处理，从而提高评估的可解释性。</p><div class="method-grid"><div><h3>检测器偏好</h3><p>哪些检测器被选择得最多？仅仅频繁选用一个总体表现较好的方法，就可能带来收益。</p></div><div><h3>实例分配</h3><p>这些选择是否与具体时间序列相匹配？保持选择次数不变、仅调整分配关系，有助于区分匹配能力与选择频率的作用。</p></div><div><h3>回答完成与回退</h3><p>哪些推荐实际完成了？其余请求如何处理？把系统执行策略的选择也纳入效用核算。</p></div></div></div></section>
+<section class="article-section" id="findings"><div><h2 class="section-label">拆解观测到的差异</h2></div><div class="article-body"><p>在中性提示条件下，对八个数据文件开展的回溯分析中，完整输入相较于数值遮蔽输入的 AP 差异可分解为：</p><div class="decomposition" aria-label="整体 AP 差异正 0.0226，等于回退处理请求贡献的正 0.0251，加上完整输入已完成选择贡献的负 0.0025"><div><strong>+0.0226</strong><span>完整输入相对遮蔽输入<br>AP 差异</span></div><div class="operator" aria-hidden="true">=</div><div><strong class="positive">+0.0251</strong><span>回退处理<br>的请求</span></div><div class="operator" aria-hidden="true">+</div><div><strong class="negative">−0.0025</strong><span>完整输入下<br>已完成的选择</span></div></div><p class="caption">整体正向差异集中在由回退机制处理的请求中。这是针对该回溯对比的描述性分解，不能推广为所有大语言模型选择器的普遍结论，也不构成因果归因。</p><p class="note-inline">有价值的评估，应能说明结果是如何产生的。共同报告已完成选择、未解决请求及回退处理，才能更充分地解释整体表现。</p></div></section>
+<section class="article-section" id="demo"><div><p class="section-kicker">交互式研究演示</p><h2 class="section-label">偏好与分配的区别</h2></div><div class="article-body"><p>尝试为六条合成序列分配检测器，再保持各检测器的选择次数不变，只调整对应关系。<strong>不改变检测器的使用比例，能否改善结果？</strong></p><div data-research-demo="audit"></div><noscript><p class="noscript">请启用 JavaScript 以体验交互演示。本页的研究介绍、实验结果与资料链接仍可正常阅读。</p></noscript></div></section>
+<section class="article-section" id="resources"><div><h2 class="section-label">代码与复现资料</h2></div><div class="article-body"><div class="resource-panel"><div><h3>代码与研究资料</h3><p data-repository-status="audit">离线审计代码与派生结果已在 GitHub 提供。</p><p>如需获取审计实现与现有补充材料，欢迎邮件联系。</p></div><a class="button github" data-repository="audit" data-repository-action="request" href="https://github.com/Helio-Gleamfield/llm-detector-selection-audit" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>在 GitHub 查看</span></a></div><details class="source-details"><summary>研究来源与演示范围</summary><p>上述 AP 分解引自 2026 年 11 月 19 日研究稿件《<em>从检测器选择到检测效用：大语言模型选择审计</em>》中性提示条件下的八文件回溯分析。交互示例使用独立的合成矩阵，计算各序列 AP 的平均值，用于展示分配效应，并非稿件中回退贡献分解的复现。</p></details></div></section>
+<nav class="next-projects" aria-label="查看其他研究"><a href="coco.html"><small>继续了解</small><span>上下文条件化异常检测</span></a><a href="cea.html"><small>继续了解</small><span>语言、证据与企业漂绿</span></a></nav></main>
+  <footer class="footer">
+    <span>曾希程<span aria-hidden="true">/</span>湖南大学</span>
+    <span><a href="mailto:zengxicheng0902@gmail.com">邮件</a>  ·  <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a>· 学术研究主页，2026</span>
+  </footer>
+</div>
+</body>
+</html>

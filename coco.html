@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Context-conditioned time-series anomaly detection: research overview, scoped findings, interactive scoring demo, and code.">
+  <meta name="theme-color" content="#fafcfb">
+  <meta property="og:title" content="CoCo — Xicheng Zeng">
+  <meta property="og:description" content="Context-conditioned time-series anomaly detection: research overview, scoped findings, interactive scoring demo, and code.">
+  <meta property="og:type" content="website">
+  <title>CoCo — Xicheng Zeng</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/demos.css">
+  <script src="assets/site-config.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/research-demos.js" defer></script>
+<link rel="preload" href="assets/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin="anonymous"><link rel="alternate" hreflang="en" href="coco.html"><link rel="alternate" hreflang="zh-CN" href="zh/coco.html"><link rel="alternate" hreflang="x-default" href="coco.html"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="container">
+  <header class="masthead">
+    <a class="wordmark" href="index.html" aria-label="Xicheng Zeng — research homepage">Xicheng Zeng</a>
+    <div class="masthead-tools"><nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html#research">Research</a>
+      <a class="nav-interests" href="index.html#interests">Interests</a>
+      <a class="nav-about" href="index.html#about">About</a>
+      <a class="nav-email" href="mailto:zengxicheng0902@gmail.com">Get in touch</a>
+    </nav>
+  <nav class="language-switch" aria-label="Choose language"><a href="coco.html" hreflang="en" data-language="en" title="English edition" aria-current="page"><span lang="en">EN</span></a><a href="zh/coco.html" hreflang="zh-CN" data-language="zh-CN" title="Switch to Chinese"><span lang="zh-CN">中</span></a></nav></div></header>
+  <main id="main"><div class="breadcrumb"><a href="index.html#research">Selected research</a><span aria-hidden="true">/</span><span>CoCo</span></div>
+<header class="project-hero">
+  <p class="eyebrow">CoCo · Research project</p>
+  <h1>Context-Conditioned Prototype Scoring for Time-Series Anomaly Detection</h1>
+  <p class="subtitle">Learning what is normal, in context.</p>
+  <div class="metadata"><span>Undergraduate research</span><span>Advisor: Xiao Luo</span><span>Research manuscript · 2026</span></div>
+  <div class="actions"><a class="button primary" href="#demo">Explore the research demo</a><a class="button github" data-repository="coco" href="https://github.com/Helio-Gleamfield/context-conditioned-anomaly-detection" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>View on GitHub</span></a></div>
+  <p class="availability" data-repository-status="coco">The frozen-model verification code is available on GitHub.</p>
+</header>
+<nav class="section-nav" aria-label="On this page">
+  <a href="#question">Research question</a><a href="#approach">Approach</a><a href="#findings">Findings</a><a href="#demo">Research demo</a><a href="#resources">Resources</a>
+</nav><section class="article-section" id="question"><div><h2 class="section-label">Why context matters</h2></div><div class="article-body"><p class="question">What counts as normal when the operating conditions change?</p><p>A sensor reading can be ordinary under one workload and unusual under another. At the same time, anomaly scores from different sources can be difficult to compare. CoCo studies these problems together: how to describe normal behavior in context, and how to turn complementary evidence into an actionable alarm.</p><p>Developed under Xiao Luo's guidance, the project examines anomaly ranking and operational detection across four time-series sources: SOURCE, Sock Shop, PSM, and GECCO.</p></div></section>
+<section class="article-section" id="approach"><div><h2 class="section-label">From context to alarms</h2></div><div class="article-body"><p>Historical context conditions normal-state prototypes. Density and temporal evidence are then placed on a normal-reference scale and combined with a fixed pairwise fusion rule.</p><div class="method-grid"><div><h3>Model contextual normality</h3><p>Use historical information to condition the means, scales, and weights of normal-state prototypes. A deviation is assessed against the operating context that makes it meaningful.</p></div><div><h3>Calibrate the evidence</h3><p>Calibrate complementary density and temporal scores against normal references, so their scales do not determine their influence by accident.</p></div><div><h3>Evaluate useful alarms</h3><p>Examine ranking quality alongside detected fault intervals and the share of normal observations in alarm.</p></div></div><p class="note-inline">The research question spans the full decision chain: a useful representation of normality should ultimately support a useful alarm policy.</p></div></section>
+<section class="article-section" id="findings"><div><h2 class="section-label">A defined comparison</h2></div><div class="article-body"><p>In the archived SOURCE comparison, the selected CoCo configuration improved anomaly ranking and fault coverage while reducing normal alarm occupancy relative to its Gaussian reference.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Archived CoCo comparison"><table class="result-table"><caption class="caption" style="text-align:left;margin-bottom:8px">SOURCE · archived manuscript, Table 1</caption><thead><tr><th scope="col">Measure</th><th scope="col">Gaussian reference</th><th scope="col">Selected CoCo</th></tr></thead><tbody><tr><th scope="row">Average precision</th><td>0.5708</td><td class="selected">0.6926</td></tr><tr><th scope="row">Detected fault intervals</th><td>173</td><td class="selected">248</td></tr><tr><th scope="row">Normal alarm occupancy</th><td>5.94%</td><td class="selected">4.90%</td></tr></tbody></table></div><p class="caption">Reported values aggregate three fits; detected intervals are mean counts. Normal alarm occupancy is the share of evaluated normal observations in alarm. This comparison concerns the selected configuration as a whole and does not isolate the effect of context conditioning.</p></div></section>
+<section class="article-section" id="demo"><div><p class="section-kicker">Interactive research demo</p><h2 class="section-label">Explore contextual scoring</h2></div><div class="article-body"><p>Change the reference model and keep the alarm budget fixed. The synthetic example below makes one question visible: <strong>does an observation look unusual because it is faulty, or because its context has changed?</strong></p><div data-research-demo="coco"></div><noscript><p class="noscript">Enable JavaScript to explore this interactive illustration. The research overview, reported results, and material links remain available above and below.</p></noscript></div></section>
+<section class="article-section" id="resources"><div><h2 class="section-label">Code &amp; reproducibility</h2></div><div class="article-body"><div class="resource-panel"><div><h3>Code &amp; research materials</h3><p data-repository-status="coco">The frozen-model verification code is available on GitHub.</p><p>Please contact me about access to the code, configurations, and supporting research materials.</p></div><a class="button github" data-repository="coco" data-repository-action="request" href="https://github.com/Helio-Gleamfield/context-conditioned-anomaly-detection" target="_blank" rel="noopener noreferrer"><svg viewbox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.4 11.4 0 0 0 12 .8Z"></path></svg> <span data-repository-label>View on GitHub</span></a></div><details class="source-details"><summary>Research source and demonstration scope</summary><p>Empirical values above are transcribed from the archived 2026 manuscript, <em>Context-Conditioned Prototype Scoring for Time-Series Anomaly Detection</em>, Table 1. The browser demo uses generated data and simplified contextual z-scores. Its values are computed from that separate example; it does not reproduce CoCo's experiments.</p></details></div></section>
+<nav class="next-projects" aria-label="Explore other research"><a href="llm-audit.html"><small>Explore another project</small><span>Auditing LLM-based detector selection</span></a><a href="cea.html"><small>Explore another project</small><span>Language, evidence &amp; greenwashing</span></a></nav></main>
+  <footer class="footer">
+    <span>Xicheng Zeng <span aria-hidden="true">/</span> Hunan University</span>
+    <span><a href="mailto:zengxicheng0902@gmail.com">Email</a>  ·  <a href="https://github.com/Helio-Gleamfield" data-github-profile target="_blank" rel="noopener noreferrer">GitHub</a>  ·  Research portfolio, 2026</span>
+  </footer>
+</div>
+</body>
+</html>
